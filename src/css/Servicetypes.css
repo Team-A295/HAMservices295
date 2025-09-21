@@ -1,0 +1,203 @@
+/* ====== SERVICE PAGES LAYOUT ====== */
+.guys-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+ 
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  color: #fff;
+}
+
+.guys-detail h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: gold;
+  display: flex;
+  align-items: center;
+}
+
+.guys-detail p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: #f5f5f5;
+}
+
+/* ====== GRID LAYOUT ====== */
+.guys-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* ====== SERVICE CARD ====== */
+.guys-card {
+  background: linear-gradient(135deg, #203a43, #2c5364);
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.guys-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.logo-container {
+  width: 100%;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.service-logo {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ====== SERVICE TITLE & DESCRIPTION ====== */
+.guys-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  color: #ffd700;
+}
+
+.guys-card p {
+  font-size: 0.95rem;
+  margin-bottom: 15px;
+  color: #eee;
+}
+
+.guys-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #ffcc00;
+}
+
+/* ====== BUTTONS ====== */
+.guys-btn, .back-btn {
+   padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 2px solid gold;
+  background-color: transparent;
+  color: gold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.guys-btn:hover, .back-btn:hover {
+  background-color: gold;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(255, 215, 0, 0.7);
+}
+
+.back-btn-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+/* ====== CATEGORY TITLE (for Painting, etc.) ====== */
+.category-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: gold;
+  text-align: left;
+}
+.guys-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.guys-list-item {
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guys-list-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.guys-list-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  margin-right: 20px;
+}
+
+.guys-list-item-content h3 {
+  font-size: 1.2rem;
+  color: #ffd700;
+  margin-bottom: 5px;
+}
+
+.guys-list-item-content p {
+  font-size: 0.95rem;
+  color: #eee;
+}
+
+.guys-list-item-content .guys-price {
+  font-weight: 600;
+  color: #ffcc00;
+  margin-top: 5px;
+}
+.guys-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.guys-table th, .guys-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  text-align: left;
+  color: #fff;
+}
+
+.guys-table th {
+  background: rgba(255,255,255,0.1);
+  color: gold;
+}
+
+.guys-table tr:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.guys-table .guys-btn {
+  margin: 0;
+  padding: 8px 15px;
+  font-size: 0.95rem;
+}
+/* Small Related Icons */
+.icon-container {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 10px;
+}
+
+.service-icon {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}

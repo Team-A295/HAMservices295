@@ -1,38 +1,253 @@
-.App {
+
+
+  /* === Container for All Contractors === */
+.contractors-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  color: #fff;
+   font-family: 'Montserrat', sans-serif;
+}
+
+/* Title */
+.contractors-container h1 {
   text-align: center;
+  color: gold;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* Contractors List */
+.contractors-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  list-style: none;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Individual Contractor Card */
+.contractor-card {
+  background: linear-gradient(135deg, #203a43, #2c5364);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  justify-content: space-between;
 }
 
-.App-link {
-  color: #61dafb;
+.contractor-card:hover {
+  background: linear-gradient(135deg, #203a43, #2c5364);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* Contractor Info */
+.contractor-card h3 {
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.contractor-card p {
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+
+/* View Details Button */
+.view-details-btn {
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 2px solid gold;
+  background-color: transparent;
+  color: gold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-details-btn:hover {
+   background-color: gold;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(255, 215, 0, 0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .contractors-list {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
-  }
+}
+
+/* Activity Page Container */
+.activity-container {
+  padding: 50px 20px;
+  min-height: 100vh;
+   background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: gold;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Title */
+.activity-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  font-weight: bold;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Booking Cards */
+.activity-card {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 25px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 600px;
+  text-align: left;
+  color: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.activity-card:hover {
+ background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  transform: translateY(-8px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Title */
+.activity-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: gold;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Card Info */
+.activity-card p {
+  margin: 8px 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.activity-card p b {
+  color: gold;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Clear Button */
+.clear-btn {
+   padding: 15px 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: 2px solid gold;
+  background-color: transparent;
+  color: gold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.clear-btn:hover {
+   background-color: gold;
+  color: black;
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px gold;
+}
+
+/* Empty State */
+.activity-container p {
+  font-size: 1.2rem;
+  color: #f0f0f0;
+  margin-top: 20px;
+}
+/* ===== Contractor Page ===== */
+.contractor-page-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #f4f3ee;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.contractor-page-container h1 {
+  color: gold;
+  margin-bottom: 30px;
+ font-family: 'Montserrat', sans-serif;
+}
+
+.section-title {
+  border-bottom: 2px solid #FFB703; 
+  display: inline-block;
+  padding-bottom: 2px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.details-section {
+  display: flex;
+  flex-direction: column; 
+  align-items: center;  
+  gap: 20px;
+  width: 100%;
+   font-family: 'Montserrat', sans-serif;
+}
+
+.details-text {
+  text-align: center;
+  width: 100%;
+  max-width: 800px;
+  color: gold;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.details-text p {
+  font-size: 16px;
+  margin-bottom: 10px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.reviews-section {
+  margin-top: 40px;
+  color: black;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.reviews-section h2 {
+  color: gold;
+  margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.reviews-section ul {
+  list-style: none;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.reviews-section li {
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  text-align: left;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.reviews-section li strong {
+  color: #ffd700;
+  font-family: 'Montserrat', sans-serif;
 }

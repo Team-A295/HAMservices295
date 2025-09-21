@@ -1,0 +1,77 @@
+
+/* ---------- Services Page Only ---------- */
+.services-page {
+  min-height: 100vh;
+  /* dark-blue gradient background to match your header theme */
+ background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80px; /* space below the Header */
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Welcome text */
+.services-page .username-text {
+  color: gold;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  margin: 20px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Intro paragraph */
+.services-page .page-description {
+  max-width: 700px;
+  text-align: center;
+  color: #ffffff;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Section headings */
+.services-page .section-title,
+.services-page .section-subtitle {
+  text-align: center;
+  color: #ffffff;
+  margin: 20px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Grid of buttons */
+.services-page .btn-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 30px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Service / city / area buttons */
+.services-page .mani-btn {
+  background: transparent;
+  color: gold;
+  padding: 12px 25px;
+  border: 2px solid gold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.services-page .mani-btn:hover,
+.services-page .mani-btn.selected {
+  background: gold;
+  color: #000;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Back home button container */
+.services-page .back-home-container {
+  margin: 40px 0;
+  font-family: 'Montserrat', sans-serif;
+}

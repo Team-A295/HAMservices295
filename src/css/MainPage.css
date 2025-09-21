@@ -1,0 +1,123 @@
+/* ===== Global ===== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  scroll-behavior: smooth;
+}
+h1,h2,h3,h4,h5,h6,p { margin:0; padding:0; }
+
+.main-page { text-align: center; padding: 20px; }
+
+/* ===== Header ===== */
+.main-header {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 20px; color: gold;
+}
+.main-header h1 { font-size: 2rem; margin-bottom: 15px; }
+.main-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+
+.nav-btn,.mani-btn {
+  padding: 12px 25px; font-size: 1rem; font-weight: bold;
+  border: 2px solid gold; border-radius: 8px; background: transparent;
+  color: gold; cursor: pointer; transition: all 0.3s ease;
+}
+.mani-btn { padding: 15px 30px; font-size: 1.1rem; }
+.nav-btn:hover,.mani-btn:hover {
+  background: gold; color: black; transform: scale(1.05);
+  box-shadow: 0 4px 8px rgba(255,215,0,0.6);
+}
+
+/* ===== Hero ===== */
+.hero-section { margin-bottom: 40px; }
+.hero-section h2 { font-size: 2rem; margin: 10px 0 15px; }
+.hero-section p {
+  max-width: 700px; margin: 0 auto; line-height: 1.6; color: white;
+}
+
+/* ===== Services Grid ===== */
+.services-grid {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 25px; margin-bottom: 40px;
+}
+.service-div { text-align: center; transition: transform 0.3s; }
+.service-div h2 { color: gold; margin: 8px 0; font-size: 1.2rem; }
+.service-div img.service-image {
+  width: 260px; height: 200px; object-fit: cover;
+  border-radius: 8px; transition: transform 0.3s, box-shadow 0.3s;
+}
+.service-div img.service-image:hover {
+  transform: scale(1.03); box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+.service-icon {
+  font-size: 2.5rem; color: gold; margin-bottom: 8px;
+}
+
+/* ===== How it Works ===== */
+.how-it-works { margin: 50px 0; text-align: center; }
+.how-it-works h2 { color: gold; margin-bottom: 30px; }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px; padding: 0 20px;
+}
+.step-card {
+  background: #203a43; border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 12px; padding: 20px 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform .2s ease;
+}
+.step-card:hover { transform: translateY(-4px); }
+.step-number {
+  display: inline-block; background: gold; color: black; font-weight: bold;
+  font-size: 1.6rem; width: 45px; height: 45px; line-height: 45px; border-radius: 50%;
+}
+.step-icon { font-size: 2.2rem; color: gold; margin: 10px 0; }
+.step-card h3 { margin-top: 10px; }
+.step-card p { margin-top: 8px; color: #fff; }
+
+/* ===== Testimonials ===== */
+.testimonials-section { margin: 50px 0; text-align: center; }
+.testimonials-section h2 { color: gold; margin-bottom: 30px; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px; padding: 0 20px;
+}
+.testimonial-card {
+  background: #203a43; border: 1px solid rgba(255,215,0,0.2);
+  border-radius: 12px; padding: 15px;
+  min-height: 180px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform .2s ease;
+}
+.testimonial-card:hover { transform: translateY(-4px); }
+.testimonial-card p { font-style: italic; color: #fff; }
+.customer-info { margin-top: 12px; }
+.customer-info img {
+  width: 55px; height: 55px; border-radius: 50%;
+  object-fit: cover; margin-top: 8px;
+}
+.customer-info h4 { margin: 8px 0 5px; color: gold; }
+.stars { color: gold; font-size: 1.1rem; }
+
+/* ===== Footer ===== */
+.main-footer {
+  margin-top: 40px; padding: 15px;
+  font-size: 0.9rem; color: #ccc;
+  border-top: 1px solid rgba(255,215,0,0.2);
+  color:white;
+}
+
+/* ===== Responsive ===== */
+@media (max-width:1080px) {
+  .hero-section h2 { font-size: 1.8rem; }
+  .service-div img.service-image { width: 230px; height: 170px; }
+}
+@media (max-width:480px) {
+  .hero-section h2 { font-size: 1.5rem; }
+  .service-div img.service-image { width: 100%; height: auto; }
+  .steps-grid, .testimonials-grid { grid-template-columns: 1fr; }
+  .main-header h1 { font-size: 1.6rem; }
+}
