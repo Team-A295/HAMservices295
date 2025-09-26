@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FaPaintRoller } from "react-icons/fa";
+import { FaPaintRoller, FaCity, FaMapMarkerAlt, FaHome, FaCalendarCheck } from "react-icons/fa";
 import { auth } from "../firebasecommunicate/firebase";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import "../App.css";
@@ -14,7 +14,6 @@ export default function Painting() {
   const [contractors, setContractors] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // ✅ Static painting services
   const paintingServices = [
     { name: "Living Room Painting", charges: "₹7,999", desc: "High-quality paint with smooth finish for your living room walls.", img: "/images/paintings/living room painting.png" },
     { name: "Bedroom Painting", charges: "₹5,999", desc: "Fresh and durable paint to revitalize your bedrooms.", img: "/images/paintings/bedroom painting.png" },
@@ -28,7 +27,6 @@ export default function Painting() {
     { name: "Decorative Painting", charges: "₹8,999", desc: "Artistic painting to enhance your space’s character.", img: "/images/paintings/decorative paint specilaized paint.png" }
   ];
 
-  // ✅ Fetch Painting contractors from Firestore
   useEffect(() => {
     const fetchContractors = async () => {
       try {
@@ -46,7 +44,6 @@ export default function Painting() {
     fetchContractors();
   }, []);
 
-  // ✅ Handle Booking
   const handleBooking = async (service) => {
     const user = auth.currentUser;
     if (!user) {
@@ -84,40 +81,52 @@ export default function Painting() {
   return (
     <div>
       <Header />
-    
-    <div className="guys-detail">
-      <h1>
-        Professional Painting Services
-        <FaPaintRoller style={{ color: "gold", marginLeft: "8px" }} />
-      </h1>
-      <p>Choose from a variety of painting services for interiors, exteriors, and specialized finishes.</p>
 
-      {loading && <p>Loading available painters...</p>}
+      <div className="guys-detail">
+        <h1>
+          Professional Painting Services
+          <FaPaintRoller style={{ color: "gold", marginLeft: "8px" }} />
+        </h1>
 
-      <div className="guys-grid">
-        {paintingServices.map((service, idx) => (
-          <div key={idx} className="guys-card">
-            {service.img && (
-              <div className="logo-container">
-                <img src={service.img} alt={service.name} className="service-logo" />
-              </div>
-            )}
-            <h3>{service.name}</h3>
-            <p>{service.desc}</p>
-            <h4 className="guys-price">{service.charges}</h4>
-            <button className="guys-btn" onClick={() => handleBooking(service)}>
-              Book Service
-            </button>
-          </div>
-        ))}
+        {(city || area) && (
+          <p style={{ color: "gold", fontWeight: "bold", marginTop: "10px" }}>
+            <FaCity style={{ marginRight: "6px" }} />
+            {city} &nbsp;
+            <FaMapMarkerAlt style={{ marginRight: "6px" }} />
+            {area}
+          </p>
+        )}
+
+        <p>Choose from a variety of painting services for interiors, exteriors, and specialized finishes.</p>
+
+        {loading && <p>Loading available painters...</p>}
+
+        <div className="guys-grid">
+          {paintingServices.map((service, idx) => (
+            <div key={idx} className="guys-card">
+              {service.img && (
+                <div className="logo-container">
+                  <img src={service.img} alt={service.name} className="service-logo" />
+                </div>
+              )}
+              <h3>{service.name}</h3>
+              <p>{service.desc}</p>
+              <h4 className="guys-price">{service.charges}</h4>
+              <button className="guys-btn" onClick={() => handleBooking(service)}>
+                 <FaCalendarCheck style={{ marginRight: "6px" }} />
+                Book Service
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="back-btn-container">
+          <button className="back-btn" onClick={() => navigate("/services")}>
+            <FaHome style={{ marginRight: "6px" }} />
+            Back to Services
+          </button>
+        </div>
       </div>
-
-      <div className="back-btn-container">
-        <button className="back-btn" onClick={() => navigate("/services")}>
-          Back to Services
-        </button>
-      </div>
-    </div>
     </div>
   );
 }

@@ -3,6 +3,17 @@ import { useNavigate } from "react-router-dom";
 import { auth } from "../firebasecommunicate/firebase";
 import Header from "./Header";
 import "../css/Services.css";
+import {
+  FaCity,
+  FaMapMarkerAlt,
+  FaBroom,
+  FaTools,
+  FaCogs,
+  FaPaintRoller,
+  FaTruckMoving,
+  FaHome,
+  FaUserCircle   // 👈 new icon for welcome
+} from "react-icons/fa";
 
 const Services = () => {
   const navigate = useNavigate();
@@ -15,7 +26,7 @@ const Services = () => {
       if (user) {
         setUsername(user.displayName || user.email.split("@")[0]);
       } else {
-        setUsername(""); // clear if signed out
+        setUsername("");
       }
     });
     return () => unsubscribe();
@@ -32,9 +43,6 @@ const Services = () => {
     Tirupati: ["Alipiri", "Kapila Teertham", "Korlagunta", "Tata Nagar", "RC Road"]
   };
 
-  /** Navigate to the respective service page and
-   * pass the selected city and area to that page.
-   */
   const goToServicePage = (service) => {
     if (!auth.currentUser) {
       alert("Please sign in first!");
@@ -60,22 +68,31 @@ const Services = () => {
     });
   };
 
+  // Mapping of services to icons
+  const serviceIcons = {
+    Cleaning: <FaBroom style={{ marginRight: "6px" }} />,
+    Repairs: <FaTools style={{ marginRight: "6px" }} />,
+    Installations: <FaCogs style={{ marginRight: "6px" }} />,
+    Painting: <FaPaintRoller style={{ marginRight: "6px" }} />,
+    PackersMovers: <FaTruckMoving style={{ marginRight: "6px" }} />,
+  };
+
   return (
     <div className="header">
       <Header />
 
       <div className="services-page">
 
-        
         <div className="welcome-section">
-          <h2 className="username-text">
+          <h2 className="username-text" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <FaUserCircle style={{ color: "gold" }} />
             {username ? `Welcome, ${username}!` : "Welcome, Guest!"}
           </h2>
         </div>
 
         <div className="page-description">
           <p>
-            At <b>Online Services</b>, we provide fast, reliable, and affordable
+            At <b style={{color:'gold',}}>Online Services</b>, we provide fast, reliable, and affordable
             home & office solutions — from cleaning and repairs to expert
             installations and moving services.
           </p>
@@ -84,9 +101,13 @@ const Services = () => {
             need. Our professionals will take care of the rest!
           </p>
         </div>
-        <h2 className="section-title" style={{color:'gold'}}>Select the city to provide services</h2>
+
+        {/* City selection */}
+        <h2 className="section-title" style={{ color: "gold", borderBottom: "none" }}>
+          <FaCity style={{ marginRight: "8px" }} />
+          Select the City to Provide Services
+        </h2>
         <div className="btn-grid">
-          
           {Object.keys(cities).map((city) => (
             <button
               key={city}
@@ -104,7 +125,10 @@ const Services = () => {
         {/* Area selection */}
         {selectedCity && (
           <>
-            <h3 className="section-title"  style={{color:'gold'}}>Select an area in {selectedCity}</h3>
+            <h3 className="section-title" style={{ color: "gold", borderBottom: "none" }}>
+              <FaMapMarkerAlt style={{ marginRight: "8px" }} />
+              Select an Area in {selectedCity}
+            </h3>
             <div className="btn-grid">
               {cities[selectedCity].map((area) => (
                 <button
@@ -122,33 +146,30 @@ const Services = () => {
         {/* Service selection */}
         {selectedArea && (
           <>
-            <h2 className="section-title"  style={{color:'gold'}}>Choose a service category</h2>
+            <h2 className="section-title" style={{ color: "gold", borderBottom: "none" }}>
+              Choose a Service Category
+            </h2>
             <div className="btn-grid">
-              {[
-                "Cleaning",
-                "Repairs",
-                "Installations",
-                "Painting",
-                "PackersMovers",
-              ].map((service) => (
+              {Object.keys(serviceIcons).map((service) => (
                 <button
                   key={service}
                   onClick={() => goToServicePage(service)}
                   className="mani-btn"
                 >
-                  {service}
+                  {serviceIcons[service]} {service}
                 </button>
               ))}
             </div>
           </>
         )}
 
-        {/* Back Home */}
+  
         <div className="back-home-container">
           <button
             className="back-home-btn mani-btn"
             onClick={() => navigate("/")}
           >
+            <FaHome style={{ marginRight: "6px" }} />
             Back to Home
           </button>
         </div>

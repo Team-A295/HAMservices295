@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FaWrench } from "react-icons/fa";
+import {
+  FaWrench,
+  FaCity,
+  FaMapMarkerAlt,
+  FaHome,
+  FaCalendarCheck
+} from "react-icons/fa";
 import { auth } from "../firebasecommunicate/firebase";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import "../css/Servicetypes.css";
@@ -79,42 +85,56 @@ export default function Repairs() {
   return (
     <div>
       <Header />
-    <div className="guys-detail">
-      <h1>
-        Appliance & Repair Services
-        <FaWrench style={{ color: "gold", marginLeft: "8px" }} />
-      </h1>
-      <p>Get certified technicians for appliance repair at your doorstep.</p>
+      <div className="guys-detail">
+        <h1>
+          Appliance & Repair Services
+          <FaWrench style={{ color: "gold", marginLeft: "8px" }} />
+        </h1>
 
-      {loading && <p>Loading available technicians...</p>}
-       <div className="guys-grid">
-  {repairServices.map((service, idx) => (
-    <div key={idx} className="guys-card">
-      {/* Main Image */}
-      {service.img && (
-        <div className="logo-container">
-          <img src={service.img} alt={service.name} className="service-logo" />
+        {/* ✅ Show selected city & area */}
+        {(city || area) && (
+          <p style={{ color: "gold", fontWeight: "bold", marginTop: "10px" }}>
+            <FaCity style={{ marginRight: "6px" }} />
+            {city} &nbsp;
+            <FaMapMarkerAlt style={{ marginRight: "6px" }} />
+            {area}
+          </p>
+        )}
+
+        <p>Get certified technicians for appliance repair at your doorstep.</p>
+
+        {loading && <p>Loading available technicians...</p>}
+
+        <div className="guys-grid">
+          {repairServices.map((service, idx) => (
+            <div key={idx} className="guys-card">
+              {service.img && (
+                <div className="logo-container">
+                  <img src={service.img} alt={service.name} className="service-logo" />
+                </div>
+              )}
+
+              <h3>{service.name}</h3>
+              <p>{service.desc}</p>
+              <h4 className="guys-price">{service.charges}</h4>
+
+              {/* ✅ Book button with cart icon */}
+              <button className="guys-btn" onClick={() => handleBooking(service)}>
+                 <FaCalendarCheck style={{ marginRight: "6px" }} />
+                Book Service
+              </button>
+            </div>
+          ))}
         </div>
-      )}
 
-      {service.icon && (
-        <div className="icon-container">
-          <img src={service.icon} alt="icon" className="service-icon" />
+        {/* ✅ Back button with home icon */}
+        <div className="back-btn-container">
+          <button className="back-btn" onClick={() => navigate("/services")}>
+            <FaHome style={{ marginRight: "6px" }} />
+            Back to Services
+          </button>
         </div>
-      )}
-
-      <h3>{service.name}</h3>
-      <p>{service.desc}</p>
-      <h4 className="guys-price">{service.charges}</h4>
-      <button className="guys-btn" onClick={() => handleBooking(service)}>Book Service</button>
-    </div>
-  ))}
-</div>
-
-      <div className="back-btn-container">
-        <button className="back-btn" onClick={() => navigate("/services")}>Back to Services</button>
       </div>
     </div>
-  </div>
   );
 }

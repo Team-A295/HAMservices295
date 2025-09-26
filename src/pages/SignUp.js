@@ -3,8 +3,6 @@ import { useNavigate, Link } from 'react-router-dom';
 import '../css/Signupin.css';
 import FireStoreService from '../firebasecommunicate/FireStore';
 import Header from '../components/Header';
-
-// ✅ Import icons
 import {
   FaUser,
   FaEnvelope,
@@ -83,7 +81,7 @@ const Signup = () => {
         <form className="auth-card" onSubmit={handleSubmit}>
          
           <h2 className="auth-heading" style={{color:"gold",}}>
-            <FaUserPlus className="auth-heading-icon" /> 
+            <FaUserPlus className="auth-heading-icon" style={{marginRight:"5px"}} /> 
             Sign Up to Book Services
           </h2>
 

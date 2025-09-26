@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
-import { FaBars, FaUser, FaBook, FaStar } from "react-icons/fa";
+import { FaBars, FaTimes, FaUser, FaBook, FaStar } from "react-icons/fa";
 import { auth } from "../firebasecommunicate/firebase";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import Header from "./Header";
@@ -17,15 +17,14 @@ export default function UserProfile() {
   const [bookings, setBookings] = useState([]);
   const [contractors, setContractors] = useState([]);
   const [loading, setLoading] = useState(true);
+
   const [activeMenu, setActiveMenu] = useState("profile");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [selectedContractorId, setSelectedContractorId] = useState("");
   const [reviewText, setReviewText] = useState("");
   const [beforeFile, setBeforeFile] = useState(null);
   const [afterFile, setAfterFile] = useState(null);
-
-  // Sidebar toggle
-  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (user) => {
@@ -40,14 +39,18 @@ export default function UserProfile() {
         if (!prof.success) throw new Error(prof.error);
 
         const myBookings = await FireStoreService.getUserBookings(user.uid);
-        const updatedBookings = myBookings.map(b => {
+        const updatedBookings = myBookings.map((b) => {
           if (!b.contractorId && b.contractor?.id) b.contractorId = b.contractor.id;
           return b;
         });
 
-        const contractorIds = [...new Set(updatedBookings.map(b => b.contractorId).filter(Boolean))];
+        const contractorIds = [
+          ...new Set(updatedBookings.map((b) => b.contractorId).filter(Boolean)),
+        ];
         const allContractors = await FireStoreService.getContractors();
-        const bookedContractors = allContractors.filter(c => contractorIds.includes(c.id));
+        const bookedContractors = allContractors.filter((c) =>
+          contractorIds.includes(c.id)
+        );
 
         const contractorsWithReviews = await Promise.all(
           bookedContractors.map(async (c) => {
@@ -90,7 +93,7 @@ export default function UserProfile() {
     }
     try {
       const beforeURL = await uploadToCloudinary(beforeFile);
-      const afterURL  = await uploadToCloudinary(afterFile);
+      const afterURL = await uploadToCloudinary(afterFile);
 
       await FireStoreService.addUserReviewBF({
         contractorId: selectedContractorId,
@@ -103,6 +106,7 @@ export default function UserProfile() {
         afterImageURL: afterURL,
       });
 
+      // refresh reviews
       const refreshed = [];
       for (let c of contractors) {
         const res = await FireStoreService.getContractorById(c.id);
@@ -112,6 +116,7 @@ export default function UserProfile() {
         }
       }
       setContractors(refreshed);
+
       setBeforeFile(null);
       setAfterFile(null);
       setReviewText("");
@@ -126,110 +131,132 @@ export default function UserProfile() {
   if (loading) return <div className="profile-container center">Loading…</div>;
   if (!userProfile) return <div className="profile-container center">Please sign in.</div>;
 
+  const handleMenuClick = (menu) => {
+    setActiveMenu(menu);
+    setMenuOpen(false);
+  };
+
   return (
     <div>
       <Header />
-      <div className="admin-dashboard">
-        {/* Sidebar */}
-        <div className={`sidebar ${sidebarOpen ? "open" : "closed"}`}>
-          <button className="sidebar-toggle mani-btn" onClick={() => setSidebarOpen(!sidebarOpen)}>
-            <FaBars />
-          </button>
-          <ul className="menu">
-            <li className={activeMenu==="profile" ? "active":""} onClick={()=>setActiveMenu("profile")}>
-              <FaUser/><span>Profile</span>
-            </li>
-            <li className={activeMenu==="bookings" ? "active":""} onClick={()=>setActiveMenu("bookings")}>
-              <FaBook/><span>Bookings</span>
-            </li>
-            <li className={activeMenu==="reviews" ? "active":""} onClick={()=>setActiveMenu("reviews")}>
-              <FaStar/><span>Reviews</span>
-            </li>
+
+      {/* ===== Hamburger below header ===== */}
+      <div className="hamburger-wrapper">
+        <button
+          className="hamburger-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+      </div>
+
+      {/* ===== Left-side slide menu ===== */}
+      {menuOpen && (
+        <div className="menu-overlay">
+          <ul>
+            <li onClick={() => handleMenuClick("profile")}><FaUser /> Profile</li>
+            <li onClick={() => handleMenuClick("bookings")}><FaBook /> Bookings</li>
+            <li onClick={() => handleMenuClick("reviews")}><FaStar /> Reviews</li>
           </ul>
         </div>
+      )}
 
-        {/* Dashboard Content */}
-        <div className={`dashboard-content ${sidebarOpen ? "expanded" : "collapsed"}`}>
-          {activeMenu==="profile" && (
-            <div className="profile-header">
-              <h2>{userProfile.name}</h2>
-              <p>{userProfile.email}</p>
-              {userProfile.phone && <p>Phone: {userProfile.phone}</p>}
-              {userProfile.city && <p>City: {userProfile.city}</p>}
-              <p>Role: {userProfile.role}</p>
-              <div className="center-btn">
-                <button className="mani-btn" onClick={handleLogout} style={{marginRight:'10px'}}>Logout</button>
-                <button className="mani-btn" onClick={()=>navigate("/main")}>Back to Home</button>
-              </div>
+      {/* ===== Main Content ===== */}
+      <div className="dashboard-content">
+        {activeMenu === "profile" && (
+          <div className="profile-header">
+            <h2>{userProfile.name}</h2>
+            <p>{userProfile.email}</p>
+            {userProfile.phone && <p>Phone: {userProfile.phone}</p>}
+            {userProfile.city && <p>City: {userProfile.city}</p>}
+            <p>Role: {userProfile.role}</p>
+            <div className="center-btn">
+              <button className="mani-btn" onClick={handleLogout}>Logout</button>
+              <button className="mani-btn" onClick={() => navigate("/main")}>
+                Back to Home
+              </button>
             </div>
-          )}
+          </div>
+        )}
 
-          {activeMenu==="bookings" && (
-            <div className="table-container">
-              <h2>My Bookings ({bookings.length})</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <th>ID</th><th>Service</th><th>Status</th>
-                    <th>Contractor</th><th>Date</th>
+        {activeMenu === "bookings" && (
+          <div className="table-container">
+            <h2>My Bookings ({bookings.length})</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th><th>Service</th><th>Status</th>
+                  <th>Contractor</th><th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bookings.map((b) => (
+                  <tr key={b.id}>
+                    <td>{b.id}</td>
+                    <td>{b.name || b.category}</td>
+                    <td>{b.status}</td>
+                    <td>{contractors.find((c) => c.id === b.contractorId)?.name || "—"}</td>
+                    <td>{b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : "N/A"}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {bookings.map(b => (
-                    <tr key={b.id}>
-                      <td>{b.id}</td>
-                      <td>{b.name || b.category}</td>
-                      <td>{b.status}</td>
-                      <td>{contractors.find(c => c.id===b.contractorId)?.name || "—"}</td>
-                      <td>{b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : "N/A"}</td>
-                    </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {activeMenu === "reviews" && (
+          <div className="reviews-grid">
+            {contractors.length === 0 && <p>No contractors booked yet</p>}
+            {contractors.map((c) => (
+              <div key={c.id} className="review-card">
+                <h3>{c.name}</h3>
+                <p>Skill: {c.skill}</p>
+                <p>Rating: {c.rating}</p>
+
+                <textarea
+                  placeholder="Write your review..."
+                  value={selectedContractorId === c.id ? reviewText : ""}
+                  onChange={(e) => {
+                    setSelectedContractorId(c.id);
+                    setReviewText(e.target.value);
+                  }}
+                />
+
+                <p>Before Image:</p>
+                <input
+                  type="file"
+                  onChange={(e) => {
+                    setSelectedContractorId(c.id);
+                    setBeforeFile(e.target.files[0]);
+                  }}
+                />
+                <p>After Image:</p>
+                <input
+                  type="file"
+                  onChange={(e) => {
+                    setSelectedContractorId(c.id);
+                    setAfterFile(e.target.files[0]);
+                  }}
+                />
+
+                <button className="mani-btn" onClick={handleUploadFullReview}>
+                  Upload Review + Images
+                </button>
+
+                <div>
+                  <h4>Previous Reviews:</h4>
+                  {(c.userReviewsBF || []).map((r, i) => (
+                    <div key={i}>
+                      <b>{r.userName}:</b> {r.reviewText}
+                      {r.beforeImageURL && <span> 📷Before</span>}
+                      {r.afterImageURL && <span> 📷After</span>} ⭐ {r.starRating}
+                    </div>
                   ))}
-                </tbody>
-              </table>
-              <div className="center-btn">
-                <button className="mani-btn" onClick={()=>navigate("/main")}>Back to Home</button>
-              </div>
-            </div>
-          )}
-
-          {activeMenu==="reviews" && (
-            <div className="reviews-grid">
-              {contractors.length===0 && <p>No contractors booked yet</p>}
-              {contractors.map(c => (
-                <div key={c.id} className="review-card">
-                  <h3>{c.name}</h3>
-                  <p>Skill: {c.skill}</p>
-                  <p>Rating: {c.rating}</p>
-
-                  <textarea
-                    placeholder="Write your review..."
-                    value={selectedContractorId===c.id ? reviewText : ""}
-                    onChange={e=>{setSelectedContractorId(c.id); setReviewText(e.target.value)}}
-                  />
-                  <p>Before Image:</p>
-                  <input type="file" onChange={e=>{setSelectedContractorId(c.id); setBeforeFile(e.target.files[0])}} />
-                  <p>After Image:</p>
-                  <input type="file" onChange={e=>{setSelectedContractorId(c.id); setAfterFile(e.target.files[0])}} />
-
-                  <button className="mani-btn" onClick={handleUploadFullReview}>
-                    Upload Review + Images
-                  </button>
-
-                  <div>
-                    <h4>Previous Reviews:</h4>
-                    {(c.userReviewsBF || []).map((r,i)=>(
-                      <div key={i}>
-                        <b>{r.userName}:</b> {r.reviewText}
-                        {r.beforeImageURL && <span> 📷Before</span>}
-                        {r.afterImageURL && <span> 📷After</span>} ⭐ {r.starRating}
-                      </div>
-                    ))}
-                  </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

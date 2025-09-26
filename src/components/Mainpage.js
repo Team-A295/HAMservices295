@@ -56,7 +56,10 @@ const MainPage = () => {
           >
             <FaServicestack /> Welcome To Online Services
           </h1>
-          <h2>Professional Services, Just a Click Away</h2>
+          <h2 style={{
+              color: 'white',
+             
+            }}>Professional Services, Just a Click Away</h2>
           <p>
             Welcome to <strong style={{ color: 'gold' }}>Online Services</strong>, your one-stop solution for managing your home and office.
             We connect you with trusted professionals for cleaning, repairs, installations, painting, and moving services.

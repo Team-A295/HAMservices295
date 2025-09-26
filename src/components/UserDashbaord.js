@@ -4,6 +4,16 @@ import { auth } from "../firebasecommunicate/firebase";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import "../App.css";
 import Header from "./Header";
+import {
+  FaTools,
+  FaBroom,
+  FaTrashAlt,
+  FaUserTie,
+  FaCity,
+  FaCalendarAlt,
+  FaMoneyBillWave,
+  FaUser,
+} from "react-icons/fa";
 
 const UserDashboard = () => {
   const [bookings, setBookings] = useState([]);
@@ -23,7 +33,6 @@ const UserDashboard = () => {
       try {
         const userBookings = await FireStoreService.getUserBookings(user.uid);
         setBookings(userBookings || []);
-        console.log("User bookings fetched:", userBookings);
       } catch (err) {
         console.error("Error fetching user bookings:", err);
         alert("Failed to load bookings.");
@@ -80,158 +89,102 @@ const UserDashboard = () => {
   return (
     <div>
       <Header />
-   
-    <div className="activity-container">
-      <h2>User Dashboard</h2>
 
-      {bookings.length === 0 ? (
-        <p>No recent activity found. Book a service to see your activity here.</p>
-      ) : (
-        <>
-          {/* Total bookings count */}
-          <h3 style={{ color: "gold", marginBottom: "20px" }}>
-            Total Bookings: {bookings.length}
-          </h3>
+      <div className="activity-container">
+        <h2>
+          <FaUser style={{ marginRight: "6px", color: "gold" }} />
+          User Dashboard
+        </h2>
 
-          {bookings.map((booking, idx) => (
-            <div key={booking.id || idx} className="activity-card" style={{ position: "relative" }}>
-           
-              <div
-                style={{
-                  position: "absolute",
-                  top: "20px",
-                  left: "25px",
-                  fontWeight: "bold",
-                  color: "gold",
-                  fontSize: "1.1rem"
-                }}
-              >
-                Booking No: {idx + 1}
-              </div>
+        {bookings.length === 0 ? (
+          <p>No recent activity found. Book a service to see your activity here.</p>
+        ) : (
+          <>
+            <h3 style={{ color: "gold", marginBottom: "20px" }}>
+              Total Bookings: {bookings.length}
+            </h3>
 
-              <hr
-                style={{
-                  borderColor: "gold",
-                  borderWidth: "1px",
-                  borderStyle: "solid",
-                  margin: "30px 0"
-                }}
-              />
-
-              {/* Booking Info */}
-              {booking.username && (
-                <p>
-                  <b>Name:</b> {booking.username}
-                </p>
-              )}
-              {booking.category && (
-                <p>
-                  <b>Category:</b> {booking.category}
-                </p>
-              )}
-              {booking.name && (
-                <p>
-                  <b>Service:</b> {booking.name}
-                </p>
-              )}
-              {booking.charges && (
-                <p>
-                  <b>Charges:</b> {booking.charges}
-                </p>
-              )}
-              {booking.city && (
-                <p>
-                  <b>City:</b> {booking.city}
-                </p>
-              )}
-              {booking.area && (
-                <p>
-                  <b>Area:</b> {booking.area}
-                </p>
-              )}
-
-              {booking.contractor?.name && (
+            {bookings.map((booking, idx) => (
+              <div key={booking.id || idx} className="activity-card" style={{ position: "relative" }}>
                 <div
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    marginBottom: "0px"
-                  }}
-                >
-                  <h4 style={{ color: "gold", marginRight: "8px" }}>
-                    Contractor:
-                  </h4>
-                  <span
-                    style={{
-                      color: "gold",
-                      cursor: "pointer",
-                      fontSize: "1.2rem",
-                      fontWeight: "bold"
-                    }}
-                    onClick={() =>
-                      navigate(`/contractor/${booking.contractor.id}`)
-                    }
-                  >
-                    {booking.contractor.name}
-                  </span>
-                </div>
-              )}
-
-              <p>
-                <b>Booking Date:</b>{" "}
-                {booking.createdAt?.toDate
-                  ? booking.createdAt.toDate().toLocaleString()
-                  : "N/A"}
-              </p>
-
-              {booking.status && (
-                <div
-                  style={{
-                    display: "inline-block",
-                    padding: "4px 8px",
-                    borderRadius: "12px",
-                    marginTop: "5px",
+                    position: "absolute",
+                    top: "20px",
+                    left: "25px",
                     fontWeight: "bold",
-                    fontSize: "12px",
-                    ...getStatusStyle(booking.status)
+                    color: "gold",
+                    fontSize: "1.1rem"
                   }}
                 >
-                  {booking.status.toUpperCase()}
+                  Booking No: {idx + 1}
                 </div>
-              )}
 
-              <hr
-                style={{
-                  borderColor: "gold",
-                  borderWidth: "1px",
-                  borderStyle: "solid",
-                  margin: "10px 0"
-                }}
-              />
+                <hr style={{ borderColor: "gold", borderWidth: "1px", borderStyle: "solid", margin: "30px 0" }} />
 
-              <h3
-                style={{
-                  color: "gold",
-                  textAlign: "center",
-                  marginTop: "10px"
-                }}
-              >
-                Service Booked
-              </h3>
-            </div>
-          ))}
+                {booking.username && (
+                  <p><FaUser style={{ marginRight: "6px", color: "gold" }} /><b>Name:</b> {booking.username}</p>
+                )}
+                {booking.category && (
+                  <p><FaTools style={{ marginRight: "6px", color: "gold" }} /><b>Category:</b> {booking.category}</p>
+                )}
+                {booking.name && (
+                  <p><FaBroom style={{ marginRight: "6px", color: "gold" }} /><b>Service:</b> {booking.name}</p>
+                )}
+                {booking.charges && (
+                  <p><FaMoneyBillWave style={{ marginRight: "6px", color: "gold" }} /><b>Charges:</b> {booking.charges}</p>
+                )}
+                {booking.city && (
+                  <p><FaCity style={{ marginRight: "6px", color: "gold" }} /><b>City:</b> {booking.city}</p>
+                )}
+                {booking.area && (
+                  <p><FaCity style={{ marginRight: "6px", color: "gold" }} /><b>Area:</b> {booking.area}</p>
+                )}
+                {booking.contractor?.name && (
+                  <p>
+                    <FaUserTie style={{ marginRight: "6px", color: "gold" }} /><b>Contractor:</b>{" "}
+                    <span
+                      style={{ color: "gold", cursor: "pointer", fontWeight: "bold" }}
+                      onClick={() => navigate(`/contractor/${booking.contractor.id}`)}
+                    >
+                      {booking.contractor.name}
+                    </span>
+                  </p>
+                )}
+                {booking.createdAt && (
+                  <p><FaCalendarAlt style={{ marginRight: "6px", color: "gold" }} /><b>Booking Date:</b> {booking.createdAt.toDate().toLocaleString()}</p>
+                )}
 
-          <button
-            className="clear-btn"
-            onClick={handleClearBookings}
-            disabled={isClearing}
-          >
-            {isClearing ? "Clearing..." : "Clear All Bookings"}
-          </button>
-        </>
-      )}
+                {booking.status && (
+                  <div
+                    style={{
+                      display: "inline-block",
+                      padding: "4px 8px",
+                      borderRadius: "12px",
+                      marginTop: "5px",
+                      fontWeight: "bold",
+                      fontSize: "12px",
+                      ...getStatusStyle(booking.status)
+                    }}
+                  >
+                    {booking.status.toUpperCase()}
+                  </div>
+                )}
+
+                <hr style={{ borderColor: "gold", borderWidth: "1px", borderStyle: "solid", margin: "10px 0" }} />
+              </div>
+            ))}
+
+            <button
+              className="clear-btn"
+              onClick={handleClearBookings}
+              disabled={isClearing}
+            >
+              {isClearing ? "Clearing..." : <><FaTrashAlt style={{ marginRight: "6px" }} /> Clear All Bookings</>}
+            </button>
+          </>
+        )}
+      </div>
     </div>
-     </div>
   );
 };
 

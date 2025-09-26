@@ -44,6 +44,7 @@
 
 .review-text {
   margin: 10px 0 15px;
+  color: white;
 }
 
 .review-images {
@@ -63,7 +64,7 @@
 .review-date {
   display: block;
   font-size: 0.8rem;
-  color: #555;
+  color: white;
   text-align: right;
 }
 
@@ -72,4 +73,57 @@
   text-align: center;
   font-size: 1.1rem;
   padding: 40px 0;
+}
+/* Mobile (≤480px) */
+@media screen and (max-width: 480px) {
+  .reviews-container {
+    padding: 15px;
+  }
+
+  .review-card {
+    padding: 15px;
+  }
+
+  .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .review-rating {
+    margin-top: 8px;
+  }
+
+  .review-images {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .review-image {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .reviews-title {
+    font-size: 1.6rem;
+  }
+}
+
+/* Tablet/Desktop (≤1080px) */
+@media screen and (max-width: 1080px) {
+  .review-card {
+    padding: 18px;
+  }
+
+  .review-images {
+    gap: 15px;
+  }
+
+  .review-image {
+    width: 180px;
+  }
+
+  .reviews-title {
+    font-size: 1.8rem;
+  }
 }

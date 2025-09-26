@@ -1,9 +1,8 @@
-
 /* ---------- Services Page Only ---------- */
 .services-page {
   min-height: 100vh;
   /* dark-blue gradient background to match your header theme */
- background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -18,7 +17,6 @@
   font-weight: bold;
   text-align: center;
   margin: 20px 0;
-  font-family: 'Montserrat', sans-serif;
 }
 
 /* Intro paragraph */
@@ -28,7 +26,6 @@
   color: #ffffff;
   margin-bottom: 30px;
   line-height: 1.6;
-  font-family: 'Montserrat', sans-serif;
 }
 
 /* Section headings */
@@ -37,7 +34,6 @@
   text-align: center;
   color: #ffffff;
   margin: 20px 0;
-  font-family: 'Montserrat', sans-serif;
 }
 
 /* Grid of buttons */
@@ -47,7 +43,6 @@
   gap: 15px;
   justify-content: center;
   margin-bottom: 30px;
-  font-family: 'Montserrat', sans-serif;
 }
 
 /* Service / city / area buttons */
@@ -60,18 +55,88 @@
   cursor: pointer;
   transition: all 0.3s ease;
   font-size: 1rem;
-  font-family: 'Montserrat', sans-serif;
 }
 
 .services-page .mani-btn:hover,
 .services-page .mani-btn.selected {
   background: gold;
   color: #000;
-  font-family: 'Montserrat', sans-serif;
 }
 
 /* Back home button container */
 .services-page .back-home-container {
   margin: 40px 0;
-  font-family: 'Montserrat', sans-serif;
+}
+
+/* ---------------- Responsive Breakpoints ---------------- */
+
+/* ====== For screens up to 1080px (tablets & small laptops) ====== */
+@media (max-width: 1080px) {
+  .services-page .username-text {
+    font-size: 1.8rem;
+  }
+
+  .services-page .page-description {
+    max-width: 90%;
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+
+  .services-page .section-title {
+    font-size: 1.5rem;
+  }
+
+  .services-page .btn-grid {
+    gap: 12px;
+  }
+
+  .services-page .mani-btn {
+    padding: 10px 20px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ====== For screens up to 480px (mobile) ====== */
+@media (max-width: 480px) {
+  .services-page {
+    padding-top: 60px;
+  }
+
+  .services-page .username-text {
+    font-size: 1.4rem;
+    margin: 15px 0;
+  }
+
+  .services-page .page-description {
+    max-width: 95%;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    padding: 0 10px;
+  }
+
+  .services-page .section-title {
+    font-size: 1.2rem;
+    margin: 15px 0;
+  }
+
+  .services-page .btn-grid {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+  }
+
+  .services-page .mani-btn {
+    width: 80%;
+    max-width: 280px;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .services-page .back-home-container {
+    margin: 25px 0;
+    align-items: center;
+    width: 70%;
+    
+  }
 }

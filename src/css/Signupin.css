@@ -25,7 +25,7 @@ body {
   background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   padding: 40px 30px;
   border-radius: 15px;
-  box-shadow: 0 6px 18px rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 18px black;
   width: 100%;            /* Fill available space */
   max-width: 400px;       /* Prevent card from getting too wide */
   animation: fadeIn 0.8s ease-in-out;

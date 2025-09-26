@@ -3,7 +3,6 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 30px 20px;
- 
   backdrop-filter: blur(15px);
   border-radius: 20px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
@@ -87,7 +86,7 @@
 
 /* ====== BUTTONS ====== */
 .guys-btn, .back-btn {
-   padding: 15px 30px;
+  padding: 15px 30px;
   font-size: 1.1rem;
   font-weight: bold;
   border-radius: 8px;
@@ -119,6 +118,7 @@
   color: gold;
   text-align: left;
 }
+
 .guys-list {
   display: flex;
   flex-direction: column;
@@ -162,6 +162,7 @@
   color: #ffcc00;
   margin-top: 5px;
 }
+
 .guys-table {
   width: 100%;
   border-collapse: collapse;
@@ -189,6 +190,7 @@
   padding: 8px 15px;
   font-size: 0.95rem;
 }
+
 /* Small Related Icons */
 .icon-container {
   width: 40px;
@@ -200,4 +202,72 @@
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+
+/* --- up to 1080px (medium screens: tablets, small laptops) --- */
+@media (max-width: 1080px) {
+  .guys-detail h1 {
+    font-size: 2rem;
+  }
+  .guys-detail p {
+    font-size: 1rem;
+  }
+  .category-title {
+    font-size: 1.5rem;
+  }
+  .guys-btn, .back-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+
+/* --- up to 480px (small phones) --- */
+@media (max-width: 480px) {
+  .guys-detail {
+    padding: 20px 15px;
+  }
+  .guys-detail h1 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+  .guys-detail p {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  .guys-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .guys-card h3 {
+    font-size: 1.1rem;
+  }
+  .guys-card p {
+    font-size: 0.85rem;
+  }
+  .guys-list-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  .guys-list-item img {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  .guys-list-item-content h3 {
+    font-size: 1rem;
+  }
+  .guys-list-item-content p {
+    font-size: 0.85rem;
+  }
+  .guys-btn, .back-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  .guys-table th, .guys-table td {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
 }

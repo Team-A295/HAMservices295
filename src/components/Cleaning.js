@@ -1,6 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { FaBroom } from "react-icons/fa";
+import {
+  FaBroom,
+  FaCity,
+  FaMapMarkerAlt,
+  FaHome,
+  FaCalendarCheck  
+} from "react-icons/fa";
 import { auth } from "../firebasecommunicate/firebase";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import "../App.css";
@@ -14,7 +20,7 @@ export default function Cleaning() {
   const [contractors, setContractors] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // ✅ Static cleaning services list
+
   const cleaningServices = [
     { name: "1BHK Full House Cleaning", charges: "₹1,499", desc: "Complete cleaning for 1BHK including kitchen, bathrooms, living room, and bedrooms.", img: "/images/Cleaning.png" },
     { name: "2BHK Full House Cleaning", charges: "₹2,299", desc: "Detailed cleaning for a 2BHK home to make it spotless and fresh.", img: "/images/2Bhk.png" },
@@ -67,7 +73,6 @@ export default function Cleaning() {
     fetchContractors();
   }, []);
 
-
   const handleBooking = async (service) => {
     const user = auth.currentUser;
     if (!user) {
@@ -90,7 +95,7 @@ export default function Cleaning() {
       area,
       userEmail: user.email,
       username: user.displayName || user.email.split("@")[0],
-      contractor: randomCleaner,  
+      contractor: randomCleaner,
     };
 
     const result = await FireStoreService.addBooking(user.uid, bookingData);
@@ -105,48 +110,63 @@ export default function Cleaning() {
   return (
     <div>
       <Header />
+
+      <div className="guys-detail">
+        <h1>
+          Professional Cleaning Services
+          <FaBroom style={{ color: "gold", marginLeft: "8px" }} />
+        </h1>
+
    
-    <div className="guys-detail">
-      <h1>
-        Professional Cleaning Services
-        <FaBroom style={{ color: "gold", marginLeft: "8px" }} />
-      </h1>
-      <p>
-        Choose from a wide variety of cleaning packages designed to give you a
-        spotless and healthy environment. Our services cover everything from
-        basic room cleaning to deep cleaning of entire homes and offices.
-      </p>
+        {(city || area) && (
+          <p style={{ color: "gold", fontWeight: "bold", marginTop: "10px" }}>
+            <FaCity style={{ marginRight: "6px" }} />
+            {city} &nbsp;
+            <FaMapMarkerAlt style={{ marginRight: "6px" }} />
+            {area}
+          </p>
+        )}
 
-      {loading && <p>Loading available cleaners...</p>}
+        <p>
+          Choose from a wide variety of cleaning packages designed to give you a
+          spotless and healthy environment. Our services cover everything from
+          basic room cleaning to deep cleaning of entire homes and offices.
+        </p>
 
-      <div className="guys-grid">
-        {cleaningServices.map((service, idx) => (
-          <div key={idx} className="guys-card">
-            {service.img && (
-              <div className="logo-container">
-                <img
-                  src={service.img}
-                  alt={service.name}
-                  className="service-logo"
-                />
-              </div>
-            )}
-            <h3>{service.name}</h3>
-            <p>{service.desc}</p>
-            <h4 className="guys-price">{service.charges}</h4>
-            <button className="guys-btn" onClick={() => handleBooking(service)}>
-              Book Service
-            </button>
-          </div>
-        ))}
-      </div>
+        {loading && <p>Loading available cleaners...</p>}
 
-      <div className="back-btn-container">
-        <button className="back-btn" onClick={() => navigate("/services")}>
-          Back to Services
-        </button>
+        <div className="guys-grid">
+          {cleaningServices.map((service, idx) => (
+            <div key={idx} className="guys-card">
+              {service.img && (
+                <div className="logo-container">
+                  <img
+                    src={service.img}
+                    alt={service.name}
+                    className="service-logo"
+                  />
+                </div>
+              )}
+              <h3>{service.name}</h3>
+              <p>{service.desc}</p>
+              <h4 className="guys-price">{service.charges}</h4>
+
+              {/* 🆕 Book button with cart icon */}
+              <button className="guys-btn" onClick={() => handleBooking(service)}>
+                  <FaCalendarCheck style={{ marginRight: "6px" }} />
+                Book Service
+              </button>
+            </div>
+          ))}
+        </div>
+
+        <div className="back-btn-container">
+          <button className="back-btn" onClick={() => navigate("/services")}>
+            <FaHome style={{ marginRight: "6px" }} />
+            Back to Services
+          </button>
+        </div>
       </div>
     </div>
-  </div>
   );
 }

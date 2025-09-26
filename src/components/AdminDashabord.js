@@ -1,6 +1,14 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { FaBars, FaTimes, FaUser, FaBook, FaTools, FaStar, FaImage } from "react-icons/fa";
+import {
+  FaBars,
+  FaTimes,
+  FaUser,
+  FaBook,
+  FaTools,
+  FaStar,
+  FaImage
+} from "react-icons/fa";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import { auth } from "../firebasecommunicate/firebase";
 import "../css/Admindash.css";
@@ -239,6 +247,7 @@ const AdminDashboard = () => {
     setEditingReview(prev => ({ ...prev, [cid]: null }));
     loadContractors();
   };
+
   const formatDate = (ts) => {
     if (!ts) return "N/A";
     try {
@@ -254,22 +263,61 @@ const AdminDashboard = () => {
   return (
     <div>
       <Header />
+
       <div className="admin-dashboard">
         {/* Sidebar */}
         <div className={`sidebar ${sidebarOpen ? "open" : "closed"}`}>
-          <button className="sidebar-toggle mani-btn" onClick={() => setSidebarOpen(!sidebarOpen)}>
+          <button
+            className="sidebar-toggle mani-btn"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+          >
             {sidebarOpen ? <FaTimes /> : <FaBars />}
           </button>
+
           <ul className="menu">
-            <li className={activeMenu === "users" ? "active" : ""} onClick={() => setActiveMenu("users")}><FaUser /> {sidebarOpen && "Users"}</li>
-            <li className={activeMenu === "bookings" ? "active" : ""} onClick={() => setActiveMenu("bookings")}><FaBook /> {sidebarOpen && "Bookings"}</li>
-            <li className={activeMenu === "contractors" ? "active" : ""} onClick={() => setActiveMenu("contractors")}><FaTools /> {sidebarOpen && "Contractors"}</li>
-            <li className={activeMenu === "reviews" ? "active" : ""} onClick={() => setActiveMenu("reviews")}><FaStar /> {sidebarOpen && "Reviews"}</li>
-            <li className={activeMenu === "beforeafter" ? "active" : ""} onClick={() => setActiveMenu("beforeafter")}><FaImage /> {sidebarOpen && "Before/After Images"}</li>
+            <li
+              className={activeMenu === "users" ? "active" : ""}
+              onClick={() => setActiveMenu("users")}
+            >
+              <FaUser className="menu-icon" />
+              {sidebarOpen && <span className="menu-text">Users</span>}
+            </li>
+
+            <li
+              className={activeMenu === "bookings" ? "active" : ""}
+              onClick={() => setActiveMenu("bookings")}
+            >
+              <FaBook className="menu-icon" />
+              {sidebarOpen && <span className="menu-text">Bookings</span>}
+            </li>
+
+            <li
+              className={activeMenu === "contractors" ? "active" : ""}
+              onClick={() => setActiveMenu("contractors")}
+            >
+              <FaTools className="menu-icon" />
+              {sidebarOpen && <span className="menu-text">Contractors</span>}
+            </li>
+
+            <li
+              className={activeMenu === "reviews" ? "active" : ""}
+              onClick={() => setActiveMenu("reviews")}
+            >
+              <FaStar className="menu-icon" />
+              {sidebarOpen && <span className="menu-text">Reviews</span>}
+            </li>
+
+            <li
+              className={activeMenu === "beforeafter" ? "active" : ""}
+              onClick={() => setActiveMenu("beforeafter")}
+            >
+              <FaImage className="menu-icon" />
+              {sidebarOpen && <span className="menu-text">Before/After</span>}
+            </li>
           </ul>
         </div>
 
-            {/* Main Content */}
+        {/* Main Content */}
         <div className={`dashboard-content ${sidebarOpen ? "expanded" : "collapsed"}`}>
           <h1>Admin Dashboard</h1>
 
@@ -418,103 +466,100 @@ const AdminDashboard = () => {
             </div>
           )}
 
-         {/* REVIEWS */}
-{activeMenu === "reviews" && (
-  <div>
-    <h2>Contractor Reviews</h2>
+          {/* REVIEWS */}
+          {activeMenu === "reviews" && (
+            <div>
+              <h2>Contractor Reviews</h2>
+              <div className="reviews-filter">
+                <select
+                  className="input-admin"
+                  value={selectedCategory}
+                  onChange={e => setSelectedCategory(e.target.value)}
+                >
+                  {categories.map(cat => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
 
-    <div className="reviews-filter">
-      <select
-        className="input-admin"
-        value={selectedCategory}
-        onChange={e => setSelectedCategory(e.target.value)}
-      >
-        {categories.map(cat => (
-          <option key={cat} value={cat}>{cat}</option>
-        ))}
-      </select>
-    </div>
+              <div className="reviews-grid">
+                {filteredContractors.map(c => (
+                  <div key={c.id} className="review-card">
+                    <h3>{c.name} ({c.category})</h3>
 
-    {/* grid wrapper for all review cards */}
-    <div className="reviews-grid">
-      {filteredContractors.map(c => (
-        <div key={c.id} className="review-card">
-          <h3>{c.name} ({c.category})</h3>
+                    {c.reviews?.length ? c.reviews.map((r, i) => (
+                      <div key={i} className="review-item">
+                        {editingReview[c.id] === i ? (
+                          <>
+                            <input
+                              value={editValues[c.id]?.comment || ""}
+                              onChange={e =>
+                                setEditValues({
+                                  ...editValues,
+                                  [c.id]: { ...editValues[c.id], comment: e.target.value }
+                                })
+                              }
+                              placeholder="Comment"
+                            />
+                            <input
+                              type="number"
+                              min="1"
+                              max="5"
+                              value={editValues[c.id]?.rating || ""}
+                              onChange={e =>
+                                setEditValues({
+                                  ...editValues,
+                                  [c.id]: { ...editValues[c.id], rating: e.target.value }
+                                })
+                              }
+                              placeholder="Rating"
+                            />
+                            <button className="mani-btn" onClick={() => handleSaveEditReview(c.id, r)}>Save</button>
+                            <button className="mani-btn" onClick={() => setEditingReview({ ...editingReview, [c.id]: null })}>Cancel</button>
+                          </>
+                        ) : (
+                          <>
+                            <p>{r.comment} - {r.rating}⭐</p>
+                            <button className="mani-btn" onClick={() => handleStartEditReview(c.id, i, r)}>Edit</button>
+                          </>
+                        )}
+                      </div>
+                    )) : <p>No reviews yet</p>}
 
-          {c.reviews?.length ? c.reviews.map((r, i) => (
-            <div key={i} className="review-item">
-              {editingReview[c.id] === i ? (
-                <>
-                  <input
-                    value={editValues[c.id]?.comment || ""}
-                    onChange={e =>
-                      setEditValues({
-                        ...editValues,
-                        [c.id]: { ...editValues[c.id], comment: e.target.value }
-                      })
-                    }
-                    placeholder="Comment"
-                  />
-                  <input
-                    type="number"
-                    min="1"
-                    max="5"
-                    value={editValues[c.id]?.rating || ""}
-                    onChange={e =>
-                      setEditValues({
-                        ...editValues,
-                        [c.id]: { ...editValues[c.id], rating: e.target.value }
-                      })
-                    }
-                    placeholder="Rating"
-                  />
-                  <button className="mani-btn" onClick={() => handleSaveEditReview(c.id, r)}>Save</button>
-                  <button className="mani-btn" onClick={() => setEditingReview({ ...editingReview, [c.id]: null })}>Cancel</button>
-                </>
-              ) : (
-                <>
-                  <p>{r.comment} - {r.rating}⭐</p>
-                  <button className="mani-btn" onClick={() => handleStartEditReview(c.id, i, r)}>Edit</button>
-                </>
-              )}
+                    <div className="add-review">
+                      <h4>Add Review</h4>
+                      <input
+                        placeholder="Comment"
+                        value={newReview[c.id]?.comment || ""}
+                        onChange={e =>
+                          setNewReview({
+                            ...newReview,
+                            [c.id]: { ...newReview[c.id], comment: e.target.value }
+                          })
+                        }
+                      />
+                      <input
+                        type="number"
+                        min="1"
+                        max="5"
+                        placeholder="Rating"
+                        value={newReview[c.id]?.rating || ""}
+                        onChange={e =>
+                          setNewReview({
+                            ...newReview,
+                            [c.id]: { ...newReview[c.id], rating: e.target.value }
+                          })
+                        }
+                      />
+                      <button className="mani-btn" onClick={() => handleAddReview(c.id)}>Add</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
-          )) : <p>No reviews yet</p>}
+          )}
 
-          {/* Add new review */}
-          <div className="add-review">
-            <h4>Add Review</h4>
-            <input
-              placeholder="Comment"
-              value={newReview[c.id]?.comment || ""}
-              onChange={e =>
-                setNewReview({
-                  ...newReview,
-                  [c.id]: { ...newReview[c.id], comment: e.target.value }
-                })
-              }
-            />
-            <input
-              type="number"
-              min="1"
-              max="5"
-              placeholder="Rating"
-              value={newReview[c.id]?.rating || ""}
-              onChange={e =>
-                setNewReview({
-                  ...newReview,
-                  [c.id]: { ...newReview[c.id], rating: e.target.value }
-                })
-              }
-            />
-            <button className="mani-btn" onClick={() => handleAddReview(c.id)}>Add</button>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-)}
-
-           {/* BEFORE/AFTER IMAGES */}
+          {/* BEFORE/AFTER IMAGES */}
           {activeMenu === "beforeafter" && (
             <div>
               <h2>Upload Before/After Images</h2>
@@ -545,5 +590,3 @@ const AdminDashboard = () => {
 };
 
 export default AdminDashboard;
-
-

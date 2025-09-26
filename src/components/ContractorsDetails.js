@@ -1,10 +1,20 @@
+// src/pages/ContractorDetails.js
 import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import FireStoreService from "../firebasecommunicate/FireStore";
 import "../App.css";
 import Header from "./Header";
-import { FaStar } from "react-icons/fa";
+import { FaStar, FaTools, FaHome, FaArrowLeft, FaPaintRoller, FaBroom, FaTruckMoving, FaCogs } from "react-icons/fa";
 import ReactCompareImage from "react-compare-image";
+
+const categoryIcons = {
+  cleaning: <FaBroom style={{ marginRight: "6px", color: "gold" }} />,
+  repairs: <FaTools style={{ marginRight: "6px", color: "gold" }} />,
+  painting: <FaPaintRoller style={{ marginRight: "6px", color: "gold" }} />,
+  installations: <FaCogs style={{ marginRight: "6px", color: "gold" }} />,
+  packersandmovers: <FaTruckMoving style={{ marginRight: "6px", color: "gold" }} />,
+  others: <FaHome style={{ marginRight: "6px", color: "gold" }} />,
+};
 
 const ContractorDetails = () => {
   const { id } = useParams();
@@ -22,19 +32,23 @@ const ContractorDetails = () => {
       }
       setLoading(false);
     };
-
     fetchContractor();
   }, [id]);
 
   if (loading) return <p>Loading contractor details...</p>;
-  if (!contractor)
-    return <p className="text-center mt-10">Contractor not found</p>;
+  if (!contractor) return <p className="text-center mt-10">Contractor not found</p>;
+
+  const categoryKey = (contractor.category || "others").toLowerCase();
 
   return (
     <div>
       <Header />
       <div className="contractor-page-container">
-        <h1>{contractor.name}</h1>
+        {/* Contractor Name */}
+        <h1>
+          {categoryIcons[categoryKey] || categoryIcons["others"]}
+          {contractor.name}
+        </h1>
 
         {/* Contractor Details */}
         <div className="details-section">
@@ -46,26 +60,19 @@ const ContractorDetails = () => {
               style={{ maxWidth: "300px", borderRadius: "10px" }}
             />
           )}
-
           <div className="details-text">
+            <p><strong>Skill:</strong> {contractor.skill}</p>
+            <p><strong>Experience:</strong> {contractor.exp}</p>
+            <p><strong>Charges:</strong> {contractor.charges}</p>
             <p>
-              <b>Skill:</b> {contractor.skill}
-            </p>
-            <p>
-              <b>Experience:</b> {contractor.exp}
-            </p>
-            <p>
-              <b>Charges:</b> {contractor.charges}
-            </p>
-            <p>
-              <b>Rating:</b>{" "}
+              <strong>Rating:</strong>{" "}
               {[...Array(Math.round(contractor.rating || 0))].map((_, i) => (
                 <FaStar key={i} style={{ color: "gold" }} />
               ))}{" "}
               {contractor.rating || "N/A"}/5
             </p>
             <p>
-              <b>Category:</b> {contractor.category}
+              <strong>Category:</strong> {categoryIcons[categoryKey]} {contractor.category}
             </p>
           </div>
         </div>
@@ -73,13 +80,7 @@ const ContractorDetails = () => {
         {/* Before & After Images */}
         {contractor.beforeImage && contractor.afterImage && (
           <div className="before-after-section" style={{ marginTop: "30px" }}>
-            <h2
-              style={{
-                color: "gold",
-                textAlign: "center",
-                marginBottom: "15px",
-              }}
-            >
+            <h2 style={{ color: "gold", textAlign: "center", marginBottom: "15px" }}>
               Before & After Work
             </h2>
             <ReactCompareImage
@@ -92,7 +93,10 @@ const ContractorDetails = () => {
 
         {/* Reviews */}
         <div className="reviews-section" style={{ marginTop: "30px" }}>
-          <h2>Reviews</h2>
+          <h2>
+            <FaStar style={{ marginRight: "6px", color: "gold" }} />
+            Reviews
+          </h2>
           {contractor.reviews?.length > 0 ? (
             <ul>
               {contractor.reviews.map((rev, idx) => (
@@ -110,8 +114,10 @@ const ContractorDetails = () => {
           )}
         </div>
 
-        <div style={{ textAlign: "center", marginTop: "30px", }}>
+        {/* Back Button */}
+        <div style={{ textAlign: "center", marginTop: "30px" }}>
           <Link to="/contractors" className="clear-btn">
+            <FaArrowLeft style={{ marginRight: "6px" }} />
             Back to Contractors
           </Link>
         </div>
